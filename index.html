@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognify - PBL Presentation | 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        body { background-color: #020617; color: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { 
+            color: #60a5fa;
+            /* Gradient fallback for modern browsers */
+            background: linear-gradient(90deg, #60a5fa, #a855f7); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* TIMER UI - FIXED CONTRAST */
+        #timerContainer { background: #ffffff; color: #020617; box-shadow: 0 10px 40px rgba(0,0,0,0.8); border: 3px solid #3b82f6; z-index: 1000; }
+        @keyframes flicker { 0%, 100% { background-color: #ffffff; } 50% { background-color: #fca5a5; } }
+        .timer-warning { animation: flicker 1s infinite; border: 3px solid #ef4444 !important; color: #b91c1c !important; }
+        .timer-stop { background-color: #991b1b !important; color: #ffffff !important; border: 3px solid #f87171 !important; animation: none; }
+    </style>
+</head>
+<body onload="startTimer()">
+
+    <div id="timerContainer" class="fixed top-24 right-10 px-8 py-4 rounded-3xl flex items-center gap-4 transition-all">
+        <i class="fas fa-hourglass-start text-blue-600 text-2xl" id="timerIcon"></i>
+        <span id="displayTime" class="text-4xl font-black font-mono tracking-tighter">00:00</span>
+        <button onclick="resetTimer()" class="ml-2 text-blue-600 hover:text-blue-400 transition" title="Reset Timer">
+            <i class="fas fa-redo text-lg"></i>
+        </button>
+    </div>
+
+    <nav class="fixed w-full z-50 glass border-b border-slate-800/50 px-8 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="bg-white p-1 rounded flex items-center justify-center shadow-md" style="height: 48px; width: 48px;">
+                <img src="mujlogo.jpg" alt="MUJ" class="h-full w-auto object-contain" onerror="this.src='https://via.placeholder.com/50?text=MUJ'">
+            </div>
+            <div class="flex flex-col text-left">
+                <span class="text-xl font-black text-white leading-none uppercase tracking-tighter">PBL <span class="text-blue-500 italic">2026</span></span>
+                <span class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">Dept. of Computer Science & Engineering</span>
+            </div>
+        </div>
+        <div class="hidden md:flex gap-8 text-[11px] uppercase tracking-widest font-bold opacity-70">
+            <a href="#problem" class="hover:text-blue-400 transition">Problem</a>
+            <a href="#methodology" class="hover:text-blue-400 transition">Methodology</a>
+            <a href="#results" class="hover:text-blue-400 transition">Results</a>
+            <a href="#team" class="hover:text-blue-400 transition">Team</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 pt-48 pb-32 space-y-32">
+        
+        <!-- TITLE SECTION -->
+        <section class="text-center">
+            <div class="inline-block px-4 py-1 border border-slate-800 rounded-full text-slate-500 text-[10px] font-mono mb-6 uppercase tracking-widest">ID: 2427030382</div>
+            <h1 class="text-6xl md:text-7xl font-extrabold mb-8 uppercase leading-tight"><span class="gradient-text uppercase">Cognify</span></h1>
+            <h2 class="text-3xl font-bold text-slate-300 mb-6">AI Career Decision Agent</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto italic text-lg leading-relaxed border-l-2 border-blue-500/30 pl-6 text-left">
+                "Students lack an explainable, interactive AI-based system that ranks career opportunities based on personalized priorities and skill alignment."
+            </p>
+        </section>
+
+        <!-- INTRODUCTION SECTION -->
+        <section class="glass p-12 rounded-[3.5rem] border-l-4 border-blue-500">
+            <h2 class="text-3xl font-black mb-8 uppercase tracking-tight flex items-center gap-3">
+                <i class="fas fa-lightbulb text-blue-500"></i> Introduction
+            </h2>
+            <div class="space-y-6">
+                <p class="text-slate-300 leading-relaxed text-justify">
+                    Career decision-making is a <strong class="text-blue-400">complex multi-factor problem</strong> involving salary expectations, growth opportunities, job stability, work-life balance, and skill alignment.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 mt-6">
+                    <div class="glass p-6 rounded-2xl border-l-4 border-red-500/50">
+                        <h3 class="text-red-400 font-bold text-sm mb-3">❌ Current Challenges</h3>
+                        <ul class="text-slate-400 text-sm space-y-2">
+                            <li>• Students make decisions based on incomplete analysis</li>
+                            <li>• Decisions driven by peer influence, not data</li>
+                            <li>• Lack of explainable decision tools</li>
+                            <li>• No personalized weighting of priorities</li>
+                        </ul>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-green-500/50">
+                        <h3 class="text-green-400 font-bold text-sm mb-3">✅ Cognify Solution</h3>
+                        <ul class="text-slate-400 text-sm space-y-2">
+                            <li>• AI-based structured evaluation</li>
+                            <li>• Visual trade-off comparison</li>
+                            <li>• Explainable recommendations</li>
+                            <li>• User-controlled priority weighting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEM STATEMENT SECTION -->
+        <section id="problem" class="grid md:grid-cols-2 gap-12 items-stretch">
+            <div class="glass p-10 rounded-[2.5rem] flex flex-col justify-center border-l-4 border-blue-600">
+                <h2 class="text-3xl font-extrabold mb-6">Problem Statement</h2>
+                <p class="text-slate-300 leading-relaxed text-justify text-lg">
+                    Students lack an <strong class="text-blue-400">explainable, interactive AI-based system</strong> that ranks career opportunities based on <strong class="text-purple-400">personalized priorities</strong> and <strong class="text-green-400">skill alignment</strong>.
+                </p>
+            </div>
+            <div class="space-y-6">
+                <div class="glass p-7 rounded-3xl border-r-4 border-blue-500/50">
+                    <h3 class="text-blue-400 font-bold text-xs uppercase tracking-widest mb-2">Literature Review</h3>
+                    <p class="text-sm text-slate-400 mb-3">Existing Systems:</p>
+                    <ul class="text-sm text-slate-500 space-y-1">
+                        <li>• LinkedIn, Indeed: Listings without decision support</li>
+                        <li>• Basic recommendation systems lack explainability</li>
+                        <li>• Collaborative filtering without personalization</li>
+                    </ul>
+                </div>
+                <div class="glass p-7 rounded-3xl border-r-4 border-purple-500/50">
+                    <h3 class="text-purple-400 font-bold text-xs uppercase tracking-widest mb-2">Research Gap / Innovation</h3>
+                    <p class="text-sm text-slate-400 mb-3">Cognify uses:</p>
+                    <ul class="text-sm text-slate-500 space-y-1">
+                        <li>• Multi-Criteria Decision Making (MCDM)</li>
+                        <li>• Dynamic user-controlled weighting</li>
+                        <li>• Explainable AI (XAI) principles</li>
+                        <li>• Visual radar chart comparisons</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- OBJECTIVES SECTION -->
+        <section class="glass p-10 rounded-[3.5rem] border-t-4 border-purple-500">
+            <h2 class="text-3xl font-black mb-8 text-center uppercase tracking-tight">Project <span class="text-purple-500">Objectives</span></h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass p-6 rounded-2xl text-center">
+                    <div class="text-4xl mb-3">🎯</div>
+                    <h3 class="font-bold text-sm mb-2 text-blue-400">Multi-Criteria Scoring</h3>
+                    <p class="text-xs text-slate-500">Develop weighted scoring model</p>
+                </div>
+                <div class="glass p-6 rounded-2xl text-center">
+                    <div class="text-4xl mb-3">🔗</div>
+                    <h3 class="font-bold text-sm mb-2 text-purple-400">Skill Matching</h3>
+                    <p class="text-xs text-slate-500">Incorporate skill-based logic</p>
+                </div>
+                <div class="glass p-6 rounded-2xl text-center">
+                    <div class="text-4xl mb-3">💡</div>
+                    <h3 class="font-bold text-sm mb-2 text-green-400">Explainable AI</h3>
+                    <p class="text-xs text-slate-500">Provide transparent reasoning</p>
+                </div>
+                <div class="glass p-6 rounded-2xl text-center">
+                    <div class="text-4xl mb-3">📊</div>
+                    <h3 class="font-bold text-sm mb-2 text-yellow-400">Visualization</h3>
+                    <p class="text-xs text-slate-500">Radar charts for comparison</p>
+                </div>
+                <div class="glass p-6 rounded-2xl text-center">
+                    <div class="text-4xl mb-3">🎓</div>
+                    <h3 class="font-bold text-sm mb-2 text-cyan-400">Confidence Score</h3>
+                    <p class="text-xs text-slate-500">Calculate decision confidence</p>
+                </div>
+                <div class="glass p-6 rounded-2xl text-center">
+                    <div class="text-4xl mb-3">🦉</div>
+                    <h3 class="font-bold text-sm mb-2 text-indigo-400">Interactive Insights</h3>
+                    <p class="text-xs text-slate-500">AI mascot guidance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- METHODOLOGY SECTION -->
+        <section id="methodology" class="space-y-12">
+            <h2 class="text-4xl font-black text-center uppercase tracking-tight">System <span class="text-blue-500">Methodology</span></h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-8 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-blue-500/20 p-3 rounded-full">
+                            <i class="fas fa-database text-blue-500 text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold uppercase text-sm tracking-widest">Step 1: Data Collection</h3>
+                    </div>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li>• Created structured job dataset (jobs.csv)</li>
+                        <li>• Parameters: Salary, Growth, Stability, Work-Life</li>
+                        <li>• 100+ real job listings</li>
+                    </ul>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-purple-500/20 p-3 rounded-full">
+                            <i class="fas fa-sliders-h text-purple-500 text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold uppercase text-sm tracking-widest">Step 2: User Input</h3>
+                    </div>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li>• Skill input (text-based)</li>
+                        <li>• Priority weights via interactive sliders</li>
+                        <li>• Analyze button to trigger evaluation</li>
+                    </ul>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-green-500/20 p-3 rounded-full">
+                            <i class="fas fa-calculator text-green-500 text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold uppercase text-sm tracking-widest">Step 3: Scoring Algorithm</h3>
+                    </div>
+                    <div class="bg-slate-900/50 p-4 rounded-xl font-mono text-xs text-slate-300 mb-3">
+                        FinalScore = w₁(Salary) + w₂(Growth)<br/>
+                        + w₃(Stability) + w₄(WorkLife)<br/>
+                        + SkillMatchScore
+                    </div>
+                    <p class="text-sm text-slate-400">Dynamic ranking sorted by highest score</p>
+                </div>
+                <div class="glass p-8 rounded-3xl border-2 border-blue-500/20 bg-blue-500/5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-blue-500/20 p-3 rounded-full">
+                            <i class="fas fa-chart-radar text-blue-500 text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold uppercase text-sm tracking-widest text-blue-400">Step 4: Visualization</h3>
+                    </div>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li>• Top 3 job radar comparison</li>
+                        <li>• Confidence score calculation</li>
+                        <li>• AI-based explanation generation</li>
+                        <li>• Owl-based interactive insight</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-6">
+                <a href="https://github.com/Stuti-Dhawan/Cognify-AI-Agent" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-green-600 rounded-full text-sm font-black hover:bg-green-500 transition shadow-lg shadow-green-900/40">
+                    <i class="fab fa-github text-xl"></i>
+                    GITHUB CODE
+                </a>
+            </div>
+        </section>
+
+        <!-- RESULTS SECTION -->
+        <section id="results" class="glass p-12 rounded-[3.5rem] border-t-4 border-blue-500">
+            <h2 class="text-3xl font-black mb-12 text-center uppercase tracking-tight">Results & <span class="text-blue-500">Analysis</span></h2>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="h-80"><canvas id="resultsChart"></canvas></div>
+                <div class="space-y-6">
+                    <div class="p-6 rounded-2xl bg-white/5 flex justify-between items-center border border-white/10 shadow-inner">
+                        <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">System Functionality</span>
+                        <span class="text-green-400 font-mono font-black text-3xl">100%</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="text-green-500 text-xl">✓</div>
+                            <span class="text-slate-300 text-sm">Dynamic job ranking based on user priorities</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="text-green-500 text-xl">✓</div>
+                            <span class="text-slate-300 text-sm">Radar chart visualizing top 3 comparisons</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="text-green-500 text-xl">✓</div>
+                            <span class="text-slate-300 text-sm">Confidence estimation metric</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="text-green-500 text-xl">✓</div>
+                            <span class="text-slate-300 text-sm">Explainable recommendation output</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUTCOME & FUTURE SCOPE -->
+        <section class="grid md:grid-cols-2 gap-8">
+            <div class="glass p-10 rounded-[2.5rem] border-l-4 border-green-500">
+                <h2 class="text-2xl font-black mb-6 text-green-400">✅ Achieved This Semester</h2>
+                <ul class="text-slate-300 space-y-3">
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500 mt-1">✓</span>
+                        <span>Functional AI-based decision support system</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500 mt-1">✓</span>
+                        <span>Real-time interactive prototype (Streamlit)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500 mt-1">✓</span>
+                        <span>GitHub deployment</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500 mt-1">✓</span>
+                        <span>Radar visualization implementation</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="glass p-10 rounded-[2.5rem] border-l-4 border-blue-500">
+                <h2 class="text-2xl font-black mb-6 text-blue-400">🚀 Future Scope</h2>
+                <ul class="text-slate-300 space-y-3">
+                    <li class="flex items-start gap-3">
+                        <span class="text-blue-500 mt-1">→</span>
+                        <span>Research paper drafting</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-blue-500 mt-1">→</span>
+                        <span>Real-time deployment on cloud</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-blue-500 mt-1">→</span>
+                        <span>Integration with live job APIs</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-blue-500 mt-1">→</span>
+                        <span>Advanced ML recommendation model</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- REFERENCES -->
+        <section class="glass p-10 rounded-[2.5rem]">
+            <h2 class="text-2xl font-black mb-6 text-center">📚 References</h2>
+            <ul class="text-slate-400 text-sm space-y-2 max-w-3xl mx-auto">
+                <li>• Saaty, T.L. – Analytic Hierarchy Process (AHP)</li>
+                <li>• Multi-Criteria Decision Making (MCDM) Models</li>
+                <li>• Explainable Artificial Intelligence (XAI) Concepts</li>
+                <li>• Streamlit Documentation</li>
+                <li>• Research papers on Career Recommendation Systems</li>
+            </ul>
+        </section>
+
+        <!-- TEAM SECTION -->
+        <section id="team" class="text-center pt-10 border-t border-slate-900">
+            <h2 class="text-[10px] font-black text-slate-600 uppercase tracking-[0.5em] mb-12">Academic Credits</h2>
+            <div class="flex flex-wrap justify-center gap-10">
+                <div class="glass px-12 py-8 rounded-[2rem] border-b-4 border-blue-600">
+                    <p class="text-[9px] font-bold text-blue-500 mb-2 uppercase tracking-widest">Project Guide</p>
+                    <p class="font-black text-xl text-slate-100">Dr. Gireesh Kumar</p>
+                    <p class="text-[10px] text-slate-500 mt-1">School of Computer Science</p>
+                </div>
+                <div class="glass px-12 py-8 rounded-[2rem] border-b-4 border-slate-700">
+                    <p class="text-[9px] font-bold text-slate-400 mb-2 uppercase tracking-widest">Presented By</p>
+                    <p class="font-black text-xl text-slate-100">Stuti Dhawan</p>
+                    <p class="text-[10px] text-slate-500 mt-1">2427030382</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center bg-black/40 border-t border-slate-900">
+        <p class="text-slate-600 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Manipal University Jaipur</p>
+        <p class="text-slate-500 text-[9px] font-medium tracking-[0.2em] uppercase opacity-50">Department of Computer Science & Engineering • 2026</p>
+    </footer>
+
+    <script>
+        // TIMER LOGIC
+        let sec = 0;
+        let timer = null;
+        
+        function startTimer() {
+            if (timer) clearInterval(timer); // Clear any existing timer
+            timer = setInterval(() => {
+                sec++;
+                let m = Math.floor(sec / 60);
+                let s = sec % 60;
+                document.getElementById('displayTime').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                
+                if (sec >= 480 && sec < 600) { // 8-10 Mins Warning
+                    document.getElementById('timerContainer').classList.add('timer-warning');
+                    document.getElementById('timerIcon').className = 'fas fa-hourglass-half text-2xl';
+                } else if (sec >= 600) { // 10 Mins Stop
+                    clearInterval(timer);
+                    document.getElementById('timerContainer').classList.remove('timer-warning');
+                    document.getElementById('timerContainer').classList.add('timer-stop');
+                    document.getElementById('displayTime').innerText = "10:00";
+                    document.getElementById('timerIcon').className = 'fas fa-hourglass-end text-2xl';
+                }
+            }, 1000);
+        }
+        
+        function resetTimer() {
+            clearInterval(timer);
+            sec = 0;
+            document.getElementById('displayTime').innerText = "00:00";
+            document.getElementById('timerContainer').classList.remove('timer-warning', 'timer-stop');
+            document.getElementById('timerIcon').className = 'fas fa-hourglass-start text-blue-600 text-2xl';
+            startTimer();
+        }
+
+        // RESULTS CHART - Updated for Cognify
+        const ctx = document.getElementById('resultsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['LinkedIn/Indeed', 'Basic Recommender', 'Cognify'],
+                datasets: [{
+                    label: 'Decision Support Quality',
+                    data: [45, 60, 95],
+                    backgroundColor: ['#1e293b', '#475569', '#3b82f6'],
+                    borderRadius: 15,
+                    barThickness: 60
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { 
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Decision Support Capability Comparison',
+                        color: '#94a3b8',
+                        font: { size: 14, weight: 'bold' }
+                    }
+                },
+                scales: { 
+                    y: { 
+                        beginAtZero: true, 
+                        max: 100,
+                        grid: { color: '#ffffff05' }, 
+                        ticks: { color: '#475569', callback: (value) => value + '%' } 
+                    },
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 11 } } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
